@@ -4,266 +4,371 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>FAK IMPORT — Sourcing automobile premium en Europe</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Lato:ital,wght@0,300;0,400;0,700;1,300&display=swap" rel="stylesheet" />
   <style>
-    /* ─── Reset & variables ─── */
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
-      --navy:       #0b1e3d;
-      --navy-light: #132847;
-      --navy-mid:   #1a3560;
-      --gold:       #c9a96e;
-      --gold-light: #e0c48a;
-      --gold-dark:  #a07840;
-      --white:      #ffffff;
-      --off-white:  #f4f1eb;
-      --gray:       #8a9ab0;
-      --text-light: #ccd6e8;
-      --card-bg:    #112240;
-      --shadow:     0 8px 40px rgba(0,0,0,0.45);
-      --radius:     12px;
-      --font-serif: 'Georgia', 'Times New Roman', serif;
-      --font-sans:  'Helvetica Neue', Arial, sans-serif;
+      --bg:        #050c1a;
+      --bg-2:      #08122a;
+      --bg-3:      #0d1f40;
+      --panel:     #0a1530;
+      --border:    rgba(255,255,255,0.07);
+      --border-hi: rgba(201,169,110,0.35);
+      --gold:      #c9a96e;
+      --gold-glow: rgba(201,169,110,0.15);
+      --cyan:      #4fc3f7;
+      --cyan-glow: rgba(79,195,247,0.12);
+      --white:     #ffffff;
+      --gray:      #4a5568;
+      --gray-light:#8892a4;
+      --text:      #c8d0e0;
+      --green:     #4ade80;
+      --red:       #f87171;
+      --font-main: 'Lato', sans-serif;
+      --font-mono: 'Lato', sans-serif;
+      --font-head: 'Cinzel', Georgia, serif;
+      --radius:    6px;
     }
 
     html { scroll-behavior: smooth; }
     body {
-      background: var(--navy);
-      color: var(--white);
-      font-family: var(--font-sans);
-      font-size: 16px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-main);
+      font-size: 15px;
       line-height: 1.6;
       overflow-x: hidden;
     }
 
-    /* ─── Scrollbar ─── */
-    ::-webkit-scrollbar { width: 6px; }
-    ::-webkit-scrollbar-track { background: var(--navy); }
-    ::-webkit-scrollbar-thumb { background: var(--gold-dark); border-radius: 3px; }
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--gold); }
 
-    /* ─── Utilities ─── */
-    .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
-    .gold { color: var(--gold); }
-    .tag {
-      display: inline-block;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.12em;
+    .container { max-width: 1240px; margin: 0 auto; padding: 0 32px; }
+
+    /* ── GLOW EFFECTS ── */
+    .glow-gold { box-shadow: 0 0 40px var(--gold-glow); }
+    .glow-cyan { box-shadow: 0 0 40px var(--cyan-glow); }
+
+    /* ── TAGS ── */
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.1em;
       text-transform: uppercase;
       color: var(--gold);
-      border: 1px solid var(--gold-dark);
-      border-radius: 20px;
-      padding: 4px 14px;
-      margin-bottom: 16px;
+      border: 1px solid rgba(201,169,110,0.25);
+      background: rgba(201,169,110,0.06);
+      padding: 5px 12px;
+      border-radius: 2px;
+      margin-bottom: 20px;
     }
-    .section-title {
-      font-family: var(--font-serif);
-      font-size: clamp(28px, 4vw, 44px);
-      font-weight: 400;
-      line-height: 1.2;
-      margin-bottom: 16px;
-    }
-    .section-sub {
-      color: var(--text-light);
-      font-size: 17px;
-      max-width: 600px;
-      margin-bottom: 56px;
-    }
+    .chip::before { content: '//'; opacity: 0.5; }
+
+    /* ── BUTTONS ── */
     .btn {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      padding: 14px 32px;
-      border-radius: 6px;
-      font-size: 15px;
+      gap: 10px;
+      padding: 13px 32px;
+      font-family: var(--font-main);
+      font-size: 13px;
       font-weight: 600;
-      letter-spacing: 0.04em;
-      cursor: pointer;
-      transition: all 0.25s ease;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
       border: none;
+      cursor: pointer;
       text-decoration: none;
+      transition: all 0.25s;
+      border-radius: var(--radius);
+      position: relative;
+      overflow: hidden;
     }
-    .btn-primary {
+    .btn-gold {
       background: var(--gold);
-      color: var(--navy);
+      color: var(--bg);
     }
-    .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); box-shadow: 0 6px 24px rgba(201,169,110,0.35); }
-    .btn-outline {
+    .btn-gold:hover { background: #d4b06a; box-shadow: 0 0 28px rgba(201,169,110,0.4); transform: translateY(-1px); }
+    .btn-ghost {
       background: transparent;
-      color: var(--white);
-      border: 1px solid rgba(255,255,255,0.3);
+      color: var(--text);
+      border: 1px solid var(--border);
     }
-    .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
-    .divider { height: 1px; background: linear-gradient(90deg, transparent, var(--gold-dark), transparent); margin: 0 auto; }
+    .btn-ghost:hover { border-color: var(--gold); color: var(--gold); }
 
-    /* ─── NAV ─── */
+    /* ── NAV ── */
     nav {
       position: fixed;
       top: 0; left: 0; right: 0;
       z-index: 100;
-      background: rgba(11,30,61,0.92);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid rgba(201,169,110,0.15);
-      transition: background 0.3s;
+      background: rgba(8,10,15,0.92);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
     }
     .nav-inner {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      height: 72px;
+      height: 68px;
     }
-    .logo {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      text-decoration: none;
-    }
-    .logo-mark {
-      width: 38px; height: 38px;
+    .logo { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+    .logo-icon {
+      width: 34px; height: 34px;
       background: var(--gold);
-      border-radius: 6px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: var(--font-serif);
-      font-size: 18px;
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 12px;
       font-weight: 700;
-      color: var(--navy);
-      letter-spacing: -1px;
+      color: var(--bg);
+      border-radius: 4px;
     }
-    .logo-text {
-      font-family: var(--font-serif);
-      font-size: 22px;
+    .logo-name {
+      font-family: var(--font-head);
+      font-size: 18px;
+      font-weight: 800;
       color: var(--white);
-      letter-spacing: 0.06em;
+      letter-spacing: 0.08em;
     }
-    .logo-text span { color: var(--gold); }
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 36px;
-      list-style: none;
-    }
+    .logo-name span { color: var(--gold); }
+    .nav-links { display: flex; align-items: center; gap: 32px; list-style: none; }
     .nav-links a {
-      color: var(--text-light);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gray-light);
       text-decoration: none;
-      font-size: 14px;
-      letter-spacing: 0.04em;
       transition: color 0.2s;
     }
     .nav-links a:hover { color: var(--gold); }
-    .nav-cta { margin-left: 12px; padding: 10px 22px; font-size: 14px; }
-
-    /* ─── HERO ─── */
-    #hero {
-      position: relative;
-      height: 100vh;
-      min-height: 680px;
+    .nav-status {
       display: flex;
       align-items: center;
+      gap: 20px;
+    }
+    .status-pill {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--green);
+      letter-spacing: 0.08em;
+    }
+    .status-dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--green);
+      animation: blink 2s ease-in-out infinite;
+    }
+    @keyframes blink { 0%,100% { opacity: 1; } 50% { opacity: 0.3; } }
+    .nav-cta { padding: 9px 22px; font-size: 12px; }
+
+    /* ── HERO ── */
+    #hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
       overflow: hidden;
+      padding-top: 68px;
     }
     .hero-bg {
       position: absolute;
       inset: 0;
-      background-image: url('https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?auto=format&fit=crop&w=1800&q=80');
+      background-image: url('https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1800&q=80');
       background-size: cover;
-      background-position: center 40%;
-      filter: brightness(0.35);
-      transform: scale(1.05);
-      animation: heroZoom 12s ease-in-out infinite alternate;
+      background-position: center 50%;
+      opacity: 0.45;
+      animation: heroZoom 16s ease-in-out infinite alternate;
     }
-    @keyframes heroZoom { to { transform: scale(1.0); } }
-    .hero-overlay {
+    @keyframes heroZoom { to { transform: scale(1.05); } }
+
+    /* Grid overlay */
+    .hero-grid {
       position: absolute;
       inset: 0;
-      background: linear-gradient(135deg, rgba(11,30,61,0.85) 0%, rgba(11,30,61,0.4) 60%, transparent 100%);
+      background-image:
+        linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+      background-size: 60px 60px;
+      pointer-events: none;
     }
-    .hero-content {
+    .hero-vignette {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(10,40,100,0.55) 0%, rgba(5,20,70,0.75) 100%);
+      pointer-events: none;
+    }
+
+    .hero-inner {
       position: relative;
-      z-index: 2;
-      max-width: 720px;
-    }
-    .hero-eyebrow {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 28px;
-    }
-    .hero-line { height: 1px; width: 48px; background: var(--gold); }
-    .hero-eyebrow span {
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--gold);
-    }
-    .hero-title {
-      font-family: var(--font-serif);
-      font-size: clamp(38px, 5.5vw, 72px);
-      font-weight: 400;
-      line-height: 1.1;
-      margin-bottom: 24px;
-    }
-    .hero-title em { color: var(--gold); font-style: normal; }
-    .hero-desc {
-      font-size: 18px;
-      color: rgba(255,255,255,0.78);
-      max-width: 540px;
-      margin-bottom: 40px;
-    }
-    .hero-actions { display: flex; gap: 16px; flex-wrap: wrap; }
-    .hero-stats {
-      position: absolute;
-      bottom: 56px;
-      left: 0; right: 0;
-      z-index: 2;
-    }
-    .hero-stats-inner {
-      display: flex;
-      gap: 0;
-      max-width: 600px;
-    }
-    .stat {
-      padding: 24px 36px;
-      border-left: 1px solid rgba(201,169,110,0.25);
-    }
-    .stat:first-child { border-left: none; padding-left: 0; }
-    .stat-num {
-      font-family: var(--font-serif);
-      font-size: 36px;
-      color: var(--gold);
-      line-height: 1;
-    }
-    .stat-label { font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-light); margin-top: 4px; }
-    .hero-scroll {
-      position: absolute;
-      bottom: 32px;
-      right: 48px;
       z-index: 2;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 8px;
-      color: var(--gray);
+      text-align: center;
+      padding: 80px 0;
+    }
+    .hero-left {}
+    .hero-eyebrow {
+      font-family: var(--font-mono);
       font-size: 11px;
+      color: var(--gold);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+    .hero-eyebrow::before,
+    .hero-eyebrow::after { content: ''; display: block; width: 32px; height: 1px; background: var(--gold); }
+    .hero-title {
+      font-family: var(--font-head);
+      font-size: clamp(52px, 6vw, 88px);
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -0.02em;
+      color: var(--white);
+      margin-bottom: 8px;
+    }
+    .hero-title-accent {
+      font-family: var(--font-head);
+      font-size: clamp(52px, 6vw, 88px);
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -0.02em;
+      color: var(--gold);
+      margin-bottom: 32px;
+      display: block;
+    }
+    .hero-desc {
+      font-size: 16px;
+      color: var(--gray-light);
+      line-height: 1.8;
+      max-width: 520px;
+      margin: 0 auto 40px;
+    }
+    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; margin-bottom: 48px; }
+    .hero-metrics {
+      display: flex;
+      gap: 32px;
+      padding-top: 32px;
+      border-top: 1px solid var(--border);
+      justify-content: center;
+    }
+    .hero-metric-num {
+      font-family: var(--font-head);
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--white);
+    }
+    .hero-metric-label {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--gray);
       letter-spacing: 0.1em;
       text-transform: uppercase;
+      margin-top: 4px;
     }
-    .scroll-line {
-      width: 1px;
-      height: 48px;
-      background: linear-gradient(to bottom, var(--gold), transparent);
-      animation: scrollAnim 2s ease-in-out infinite;
-    }
-    @keyframes scrollAnim { 0%,100% { opacity: 1; } 50% { opacity: 0.3; } }
 
-    /* ─── SOURCES TICKER ─── */
-    .sources-bar {
-      background: var(--navy-light);
-      border-top: 1px solid rgba(201,169,110,0.12);
-      border-bottom: 1px solid rgba(201,169,110,0.12);
-      padding: 14px 0;
+    /* Hero right — dashboard panel */
+    .hero-right { display: none; }
+    .dashboard-panel {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    .dash-header {
+      background: var(--bg-3);
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+    }
+    .dash-dots { display: flex; gap: 6px; }
+    .dash-dot { width: 10px; height: 10px; border-radius: 50%; }
+    .dash-dot:nth-child(1) { background: #f87171; }
+    .dash-dot:nth-child(2) { background: #fbbf24; }
+    .dash-dot:nth-child(3) { background: #4ade80; }
+    .dash-title {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--gray);
+      letter-spacing: 0.08em;
+    }
+    .dash-status {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--green);
+      display: flex; align-items: center; gap: 5px;
+    }
+    .dash-body { padding: 20px; }
+
+    /* Mini ticker inside panel */
+    .dash-sources {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .dash-source {
+      background: var(--bg-2);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .dash-source-name { font-size: 12px; font-weight: 600; color: var(--text); }
+    .dash-source-count { font-family: var(--font-mono); font-size: 11px; color: var(--gold); }
+
+    /* Mini car preview */
+    .dash-results { display: flex; flex-direction: column; gap: 8px; }
+    .dash-car {
+      background: var(--bg-2);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      transition: border-color 0.2s;
+    }
+    .dash-car:hover { border-color: var(--border-hi); }
+    .dash-car-img { width: 60px; height: 44px; object-fit: cover; border-radius: 3px; flex-shrink: 0; }
+    .dash-car-name { font-size: 13px; font-weight: 600; color: var(--white); }
+    .dash-car-sub { font-family: var(--font-mono); font-size: 10px; color: var(--gray); margin-top: 2px; }
+    .dash-car-price { margin-left: auto; font-family: var(--font-head); font-size: 16px; font-weight: 700; color: var(--gold); white-space: nowrap; }
+    .dash-car-badge {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      padding: 2px 7px;
+      border-radius: 2px;
+      background: rgba(74,222,128,0.12);
+      color: var(--green);
+      border: 1px solid rgba(74,222,128,0.2);
+      white-space: nowrap;
+    }
+
+    /* ── TICKER ── */
+    .ticker-bar {
+      background: var(--bg-2);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 11px 0;
       overflow: hidden;
     }
     .ticker-track {
@@ -277,943 +382,722 @@
     .ticker-item {
       display: flex;
       align-items: center;
-      gap: 10px;
-      white-space: nowrap;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
       color: var(--gray);
-      font-size: 13px;
-      font-weight: 500;
-      letter-spacing: 0.05em;
+      white-space: nowrap;
     }
-    .ticker-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--gold); }
-    .ticker-status { color: #4ade80; font-size: 11px; }
+    .ticker-item .t-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--gold); }
+    .ticker-item .t-name { color: var(--gold); }
+    .ticker-item .t-ok { color: var(--green); }
 
-    /* ─── HOW IT WORKS ─── */
-    #how {
-      padding: 120px 0;
+    /* ── SECTIONS ── */
+    section { padding: 120px 0; }
+    .section-header { margin-bottom: 64px; }
+    .section-title {
+      font-family: var(--font-head);
+      font-size: clamp(32px, 4vw, 52px);
+      font-weight: 800;
+      color: var(--white);
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      margin-bottom: 16px;
     }
+    .section-title span { color: var(--gold); }
+    .section-sub { font-size: 15px; color: var(--gray-light); max-width: 500px; line-height: 1.8; }
+
+    /* ── HOW ── */
+    #how { background: var(--bg-2); }
     .steps {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 2px;
-      margin-top: 0;
-      border: 1px solid rgba(201,169,110,0.15);
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
       border-radius: var(--radius);
       overflow: hidden;
     }
     .step {
-      background: var(--card-bg);
-      padding: 48px 36px;
+      background: var(--bg-2);
+      padding: 40px 32px;
       position: relative;
       transition: background 0.3s;
     }
-    .step:hover { background: var(--navy-mid); }
-    .step + .step { border-left: 1px solid rgba(201,169,110,0.12); }
+    .step:hover { background: var(--bg-3); }
     .step-num {
-      font-family: var(--font-serif);
-      font-size: 64px;
-      color: rgba(201,169,110,0.12);
-      line-height: 1;
-      margin-bottom: 24px;
-      font-weight: 400;
-    }
-    .step-icon {
-      font-size: 28px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--gold);
+      letter-spacing: 0.1em;
       margin-bottom: 20px;
     }
-    .step-title {
-      font-size: 18px;
-      font-weight: 600;
-      margin-bottom: 12px;
-    }
-    .step-desc { color: var(--text-light); font-size: 14px; line-height: 1.7; }
-    .step-arrow {
+    .step-icon { font-size: 24px; margin-bottom: 16px; }
+    .step-title { font-family: var(--font-head); font-size: 17px; font-weight: 700; color: var(--white); margin-bottom: 10px; }
+    .step-desc { font-size: 13px; color: var(--gray-light); line-height: 1.8; }
+    .step-line {
       position: absolute;
-      top: 50%;
-      right: -16px;
-      transform: translateY(-50%);
-      width: 32px;
-      height: 32px;
-      background: var(--navy);
-      border: 1px solid rgba(201,169,110,0.3);
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--gold);
-      font-size: 14px;
-      z-index: 1;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: transparent;
+      transition: background 0.3s;
     }
+    .step:hover .step-line { background: linear-gradient(90deg, var(--gold), transparent); }
 
-    /* ─── SEARCH SECTION ─── */
-    #recherche {
-      padding: 120px 0;
-      background: linear-gradient(180deg, var(--navy) 0%, var(--navy-light) 100%);
-    }
+    /* ── SEARCH ── */
+    #recherche { background: var(--bg); }
     .search-panel {
-      background: var(--card-bg);
-      border: 1px solid rgba(201,169,110,0.2);
+      background: var(--panel);
+      border: 1px solid var(--border);
       border-radius: var(--radius);
       overflow: hidden;
-      box-shadow: var(--shadow);
     }
     .search-header {
-      background: var(--navy-mid);
-      padding: 20px 32px;
+      background: var(--bg-3);
+      padding: 18px 28px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      border-bottom: 1px solid rgba(201,169,110,0.15);
+      border-bottom: 1px solid var(--border);
     }
-    .search-header-left {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-    .search-header-title { font-size: 15px; font-weight: 600; }
-    .search-header-sub { font-size: 12px; color: var(--gray); }
-    .live-badge {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 12px;
-      color: #4ade80;
-      font-weight: 600;
-    }
-    .live-dot {
-      width: 7px; height: 7px;
-      border-radius: 50%;
-      background: #4ade80;
-      animation: pulse 1.5s ease-in-out infinite;
-    }
-    @keyframes pulse { 0%,100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.5; transform: scale(0.8); } }
+    .search-header-left { display: flex; align-items: center; gap: 16px; }
+    .search-header-title { font-family: var(--font-head); font-size: 16px; font-weight: 700; color: var(--white); }
+    .search-header-sub { font-family: var(--font-mono); font-size: 11px; color: var(--gray); margin-top: 3px; }
+    .live-badge { display: flex; align-items: center; gap: 7px; font-family: var(--font-mono); font-size: 11px; color: var(--green); letter-spacing: 0.08em; }
+    .live-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); animation: blink 1.6s ease-in-out infinite; }
 
     .source-tabs {
       display: flex;
-      gap: 0;
-      padding: 0 32px;
-      border-bottom: 1px solid rgba(255,255,255,0.06);
-      background: var(--card-bg);
       overflow-x: auto;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg-2);
     }
     .source-tab {
-      padding: 14px 20px;
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: 0.05em;
+      padding: 12px 18px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
       color: var(--gray);
       border-bottom: 2px solid transparent;
       cursor: pointer;
       white-space: nowrap;
       transition: all 0.2s;
-      display: flex;
-      align-items: center;
-      gap: 6px;
     }
     .source-tab.active { color: var(--gold); border-bottom-color: var(--gold); }
-    .source-tab:hover:not(.active) { color: var(--text-light); }
-    .source-count {
-      background: rgba(201,169,110,0.15);
-      color: var(--gold);
-      border-radius: 10px;
-      padding: 1px 7px;
-      font-size: 10px;
-    }
+    .source-tab:hover:not(.active) { color: var(--text); }
 
     .search-form {
-      padding: 32px;
+      padding: 28px;
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 20px;
-      border-bottom: 1px solid rgba(255,255,255,0.06);
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 16px;
+      border-bottom: 1px solid var(--border);
     }
-    .form-group { display: flex; flex-direction: column; gap: 8px; }
+    .form-group { display: flex; flex-direction: column; gap: 7px; }
     .form-group label {
-      font-size: 11px;
-      font-weight: 700;
+      font-family: var(--font-mono);
+      font-size: 10px;
       letter-spacing: 0.1em;
       text-transform: uppercase;
       color: var(--gray);
     }
     .form-group select,
     .form-group input {
-      background: rgba(255,255,255,0.05);
-      border: 1px solid rgba(255,255,255,0.1);
-      border-radius: 8px;
-      padding: 11px 14px;
-      color: var(--white);
-      font-size: 14px;
+      background: var(--bg-2);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 10px 14px;
+      font-family: var(--font-main);
+      font-size: 13px;
+      color: var(--text);
       outline: none;
       transition: border-color 0.2s;
       -webkit-appearance: none;
     }
-    .form-group select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%238a9ab0' stroke-width='1.5' fill='none'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; padding-right: 36px; }
+    .form-group select {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%234a5568' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 12px center;
+      padding-right: 32px;
+    }
+    .form-group select option { background: var(--bg-3); }
     .form-group select:focus,
-    .form-group input:focus { border-color: var(--gold); }
-    .form-group select option { background: var(--navy-mid); }
+    .form-group input:focus { border-color: var(--gold); box-shadow: 0 0 0 2px var(--gold-glow); }
+
     .search-actions {
-      padding: 24px 32px;
+      padding: 20px 28px;
       display: flex;
       align-items: center;
-      gap: 16px;
+      gap: 14px;
       flex-wrap: wrap;
+      background: var(--bg-2);
     }
-    .search-actions .btn-primary { padding: 14px 40px; font-size: 15px; }
-    .search-note { font-size: 13px; color: var(--gray); }
+    .search-note { font-family: var(--font-mono); font-size: 11px; color: var(--gray); }
     .search-note strong { color: var(--gold); }
 
     /* Results */
-    .results-area { padding: 0 32px 32px; }
+    .results-area { padding: 0 28px 28px; display: none; }
     .results-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 24px 0 20px;
-      border-bottom: 1px solid rgba(255,255,255,0.06);
-      margin-bottom: 24px;
+      padding: 24px 0 18px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 20px;
     }
-    .results-count { font-size: 14px; color: var(--gray); }
-    .results-count strong { color: var(--white); font-size: 18px; }
-    .results-sort {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 13px;
-      color: var(--gray);
-    }
+    .results-count { font-size: 14px; color: var(--gray-light); }
+    .results-count strong { font-family: var(--font-head); font-size: 24px; font-weight: 800; color: var(--white); }
+    .results-sort { display: flex; align-items: center; gap: 10px; font-family: var(--font-mono); font-size: 11px; color: var(--gray); }
     .results-sort select {
-      background: rgba(255,255,255,0.05);
-      border: 1px solid rgba(255,255,255,0.1);
-      border-radius: 6px;
+      background: var(--bg-2);
+      border: 1px solid var(--border);
+      border-radius: 4px;
       padding: 6px 10px;
-      color: var(--white);
-      font-size: 13px;
+      font-size: 12px;
+      color: var(--text);
       outline: none;
     }
 
-    .cars-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
-      gap: 20px;
-    }
+    .cars-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
     .car-card {
-      background: rgba(255,255,255,0.03);
-      border: 1px solid rgba(255,255,255,0.08);
+      background: var(--bg-2);
+      border: 1px solid var(--border);
       border-radius: var(--radius);
       overflow: hidden;
-      transition: all 0.3s ease;
+      transition: all 0.3s;
       cursor: pointer;
     }
-    .car-card:hover {
-      border-color: rgba(201,169,110,0.35);
-      transform: translateY(-4px);
-      box-shadow: 0 16px 48px rgba(0,0,0,0.4);
-    }
-    .car-img-wrap {
-      position: relative;
-      height: 190px;
-      overflow: hidden;
-    }
-    .car-img-wrap img {
-      width: 100%; height: 100%;
-      object-fit: cover;
-      transition: transform 0.4s ease;
-    }
-    .car-card:hover .car-img-wrap img { transform: scale(1.06); }
+    .car-card:hover { border-color: var(--border-hi); transform: translateY(-3px); box-shadow: 0 12px 40px rgba(0,0,0,0.4), 0 0 0 1px rgba(201,169,110,0.1); }
+    .car-img-wrap { position: relative; height: 180px; overflow: hidden; }
+    .car-img-wrap img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; filter: brightness(0.9); }
+    .car-card:hover .car-img-wrap img { transform: scale(1.06); filter: brightness(1); }
     .car-badge {
-      position: absolute;
-      top: 12px;
-      left: 12px;
-      font-size: 10px;
-      font-weight: 700;
+      position: absolute; top: 10px; left: 10px;
+      font-family: var(--font-mono);
+      font-size: 9px; font-weight: 700;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      padding: 4px 10px; border-radius: 2px;
+    }
+    .badge-best { background: var(--gold); color: var(--bg); }
+    .badge-new { background: rgba(74,222,128,0.15); color: var(--green); border: 1px solid rgba(74,222,128,0.3); }
+    .badge-hot { background: rgba(248,113,113,0.15); color: var(--red); border: 1px solid rgba(248,113,113,0.3); }
+    .car-source {
+      position: absolute; bottom: 10px; right: 10px;
+      background: rgba(8,10,15,0.85);
+      border: 1px solid var(--border);
+      padding: 3px 9px;
+      font-family: var(--font-mono);
+      font-size: 9px;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      padding: 4px 10px;
-      border-radius: 4px;
-    }
-    .badge-best { background: var(--gold); color: var(--navy); }
-    .badge-new { background: #4ade80; color: #0a2a1a; }
-    .badge-hot { background: #f87171; color: #2a0a0a; }
-    .car-source {
-      position: absolute;
-      bottom: 12px;
-      right: 12px;
-      background: rgba(11,30,61,0.88);
-      border: 1px solid rgba(201,169,110,0.3);
-      border-radius: 4px;
-      padding: 4px 10px;
-      font-size: 10px;
-      font-weight: 700;
       color: var(--gold);
-      letter-spacing: 0.06em;
+      border-radius: 2px;
     }
-    .car-body { padding: 20px; }
-    .car-name { font-size: 16px; font-weight: 700; margin-bottom: 4px; }
-    .car-sub { font-size: 13px; color: var(--gray); margin-bottom: 16px; }
-    .car-specs {
-      display: flex;
-      gap: 16px;
-      margin-bottom: 16px;
-    }
-    .car-spec {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 12px;
-      color: var(--text-light);
-    }
-    .car-spec-icon { font-size: 13px; }
+    .car-body { padding: 18px 20px; }
+    .car-name { font-family: var(--font-head); font-size: 16px; font-weight: 700; color: var(--white); margin-bottom: 4px; }
+    .car-sub { font-family: var(--font-mono); font-size: 10px; color: var(--gray); letter-spacing: 0.06em; margin-bottom: 14px; }
+    .car-specs { display: flex; gap: 16px; margin-bottom: 16px; }
+    .car-spec { font-size: 12px; color: var(--gray-light); display: flex; align-items: center; gap: 5px; }
     .car-footer {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      border-top: 1px solid rgba(255,255,255,0.06);
-      padding-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
     }
-    .car-price {
-      font-family: var(--font-serif);
-      font-size: 22px;
-      color: var(--gold);
-      font-weight: 400;
-    }
-    .car-price-sub { font-size: 11px; color: var(--gray); margin-top: 2px; }
+    .car-price { font-family: var(--font-head); font-size: 22px; font-weight: 800; color: var(--gold); }
+    .car-price-sub { font-family: var(--font-mono); font-size: 9px; color: var(--gray); margin-top: 2px; text-transform: uppercase; letter-spacing: 0.06em; }
     .car-cta {
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      color: var(--gold);
-      border: 1px solid rgba(201,169,110,0.3);
-      border-radius: 6px;
-      padding: 8px 16px;
-      transition: all 0.2s;
-    }
-    .car-card:hover .car-cta { background: var(--gold); color: var(--navy); }
-    .results-footer {
-      text-align: center;
-      padding-top: 32px;
-      color: var(--gray);
-      font-size: 14px;
-    }
-    .results-footer a { color: var(--gold); text-decoration: none; }
-
-    /* Hidden results */
-    #resultsArea { display: none; }
-
-    /* ─── WHY FAK ─── */
-    #why {
-      padding: 120px 0;
-    }
-    .why-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 80px;
-      align-items: center;
-    }
-    .why-img-wrap {
-      position: relative;
-      border-radius: var(--radius);
-      overflow: hidden;
-      height: 520px;
-    }
-    .why-img-wrap img { width: 100%; height: 100%; object-fit: cover; }
-    .why-img-overlay {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(135deg, rgba(11,30,61,0.6) 0%, transparent 60%);
-    }
-    .why-card {
-      position: absolute;
-      bottom: 32px;
-      left: 32px;
-      background: rgba(11,30,61,0.92);
-      border: 1px solid rgba(201,169,110,0.25);
-      border-radius: 10px;
-      padding: 20px 24px;
-      backdrop-filter: blur(8px);
-    }
-    .why-card-num { font-family: var(--font-serif); font-size: 36px; color: var(--gold); line-height: 1; }
-    .why-card-label { font-size: 12px; color: var(--gray); letter-spacing: 0.06em; text-transform: uppercase; margin-top: 4px; }
-    .why-points { display: flex; flex-direction: column; gap: 28px; }
-    .why-point { display: flex; gap: 20px; align-items: flex-start; }
-    .why-icon {
-      width: 48px; height: 48px; flex-shrink: 0;
-      background: rgba(201,169,110,0.1);
-      border: 1px solid rgba(201,169,110,0.2);
-      border-radius: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 20px;
-    }
-    .why-point-title { font-size: 16px; font-weight: 600; margin-bottom: 6px; }
-    .why-point-desc { font-size: 14px; color: var(--text-light); line-height: 1.7; }
-
-    /* ─── MARKETS ─── */
-    #marches {
-      padding: 80px 0;
-      background: var(--navy-light);
-      border-top: 1px solid rgba(201,169,110,0.1);
-      border-bottom: 1px solid rgba(201,169,110,0.1);
-    }
-    .markets-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 20px;
-      margin-top: 48px;
-    }
-    .market-card {
-      background: var(--card-bg);
-      border: 1px solid rgba(201,169,110,0.12);
-      border-radius: var(--radius);
-      padding: 28px 24px;
-      text-align: center;
-      transition: all 0.3s;
-      cursor: default;
-    }
-    .market-card:hover { border-color: var(--gold-dark); transform: translateY(-4px); }
-    .market-flag { font-size: 36px; margin-bottom: 12px; }
-    .market-country { font-size: 15px; font-weight: 600; margin-bottom: 6px; }
-    .market-site { font-size: 12px; color: var(--gold); margin-bottom: 4px; }
-    .market-count { font-size: 11px; color: var(--gray); }
-    .market-live { display: flex; align-items: center; justify-content: center; gap: 5px; margin-top: 12px; font-size: 11px; color: #4ade80; }
-
-    /* ─── CONTACT ─── */
-    #contact {
-      padding: 120px 0;
-    }
-    .contact-grid {
-      display: grid;
-      grid-template-columns: 1fr 1.4fr;
-      gap: 80px;
-    }
-    .contact-info { display: flex; flex-direction: column; gap: 32px; }
-    .contact-info-title {
-      font-family: var(--font-serif);
-      font-size: 32px;
-      line-height: 1.3;
-    }
-    .contact-info-desc { color: var(--text-light); font-size: 15px; line-height: 1.8; }
-    .contact-item { display: flex; align-items: center; gap: 14px; }
-    .contact-item-icon {
-      width: 44px; height: 44px;
-      background: rgba(201,169,110,0.1);
-      border: 1px solid rgba(201,169,110,0.2);
-      border-radius: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 18px;
-    }
-    .contact-item-text { font-size: 14px; }
-    .contact-item-label { font-size: 11px; color: var(--gray); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 3px; }
-
-    .contact-form {
-      background: var(--card-bg);
-      border: 1px solid rgba(201,169,110,0.15);
-      border-radius: var(--radius);
-      padding: 40px;
-    }
-    .contact-form-title { font-size: 18px; font-weight: 600; margin-bottom: 28px; }
-    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-    .contact-form .form-group { margin-bottom: 20px; }
-    .contact-form .form-group:last-of-type { margin-bottom: 0; }
-    .contact-form label {
-      font-size: 11px;
-      font-weight: 700;
+      font-family: var(--font-mono);
+      font-size: 10px;
       letter-spacing: 0.1em;
       text-transform: uppercase;
-      color: var(--gray);
-      display: block;
-      margin-bottom: 8px;
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 8px 16px;
+      border-radius: 4px;
+      transition: all 0.2s;
     }
+    .car-card:hover .car-cta { border-color: var(--gold); color: var(--gold); }
+    .results-footer { text-align: center; padding-top: 28px; font-family: var(--font-mono); font-size: 12px; color: var(--gray); }
+    .results-footer a { color: var(--gold); text-decoration: none; }
+
+    /* ── MARKETS ── */
+    #marches { background: var(--bg-2); }
+    .markets-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+    }
+    .market-card {
+      background: var(--bg-3);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px 20px;
+      text-align: center;
+      transition: all 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+    .market-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: transparent;
+      transition: background 0.3s;
+    }
+    .market-card:hover { border-color: var(--border-hi); transform: translateY(-3px); }
+    .market-card:hover::before { background: linear-gradient(90deg, var(--gold), transparent); }
+    .market-flag { font-size: 28px; margin-bottom: 12px; }
+    .market-country { font-family: var(--font-head); font-size: 15px; font-weight: 700; color: var(--white); margin-bottom: 6px; }
+    .market-site { font-family: var(--font-mono); font-size: 10px; color: var(--gold); letter-spacing: 0.06em; margin-bottom: 8px; }
+    .market-count { font-size: 12px; color: var(--gray); }
+    .market-live { display: flex; align-items: center; justify-content: center; gap: 5px; margin-top: 12px; font-family: var(--font-mono); font-size: 10px; color: var(--green); letter-spacing: 0.08em; }
+
+    /* ── WHY ── */
+    #why { background: var(--bg); }
+    .why-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+    .why-img-wrap { position: relative; border-radius: var(--radius); overflow: hidden; height: 560px; }
+    .why-img-wrap img { width: 100%; height: 100%; object-fit: cover; filter: brightness(0.7); }
+    .why-img-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(8,10,15,0.6) 0%, transparent 60%);
+    }
+    .why-scan {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      animation: scan 3s ease-in-out infinite;
+    }
+    @keyframes scan { 0% { top: 0; opacity: 0; } 10% { opacity: 1; } 90% { opacity: 1; } 100% { top: 100%; opacity: 0; } }
+    .why-overlay-card {
+      position: absolute;
+      bottom: 28px;
+      left: 28px;
+      background: rgba(8,10,15,0.92);
+      border: 1px solid var(--border-hi);
+      border-radius: var(--radius);
+      padding: 20px 24px;
+      backdrop-filter: blur(12px);
+    }
+    .why-overlay-num { font-family: var(--font-head); font-size: 36px; font-weight: 800; color: var(--gold); line-height: 1; }
+    .why-overlay-label { font-family: var(--font-mono); font-size: 10px; color: var(--gray); letter-spacing: 0.1em; text-transform: uppercase; margin-top: 6px; }
+    .why-points { display: flex; flex-direction: column; gap: 0; }
+    .why-point {
+      display: flex;
+      gap: 20px;
+      padding: 24px 0;
+      border-bottom: 1px solid var(--border);
+      align-items: flex-start;
+    }
+    .why-point:last-child { border-bottom: none; }
+    .why-num {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--gold);
+      letter-spacing: 0.1em;
+      min-width: 28px;
+      padding-top: 3px;
+    }
+    .why-point-title { font-family: var(--font-head); font-size: 16px; font-weight: 700; color: var(--white); margin-bottom: 8px; }
+    .why-point-desc { font-size: 13px; color: var(--gray-light); line-height: 1.8; }
+
+    /* ── CONTACT ── */
+    #contact { background: var(--bg-2); }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1.5fr; gap: 64px; }
+    .contact-info { display: flex; flex-direction: column; gap: 36px; }
+    .contact-info-title { font-family: var(--font-head); font-size: 32px; font-weight: 800; color: var(--white); line-height: 1.2; }
+    .contact-info-title span { color: var(--gold); }
+    .contact-info-desc { font-size: 14px; color: var(--gray-light); line-height: 1.9; }
+    .contact-item { display: flex; align-items: center; gap: 14px; }
+    .contact-item-icon {
+      width: 42px; height: 42px; flex-shrink: 0;
+      background: var(--bg-3);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 17px;
+    }
+    .contact-item-label { font-family: var(--font-mono); font-size: 10px; color: var(--gray); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 4px; }
+    .contact-item-val { font-size: 14px; color: var(--text); }
+
+    .contact-form-panel { background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+    .contact-form-header { background: var(--bg-3); padding: 20px 28px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; }
+    .contact-form-header-title { font-family: var(--font-head); font-size: 15px; font-weight: 700; color: var(--white); }
+    .contact-form-header-sub { font-family: var(--font-mono); font-size: 10px; color: var(--gray); margin-top: 3px; }
+    .contact-form { padding: 28px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .contact-form .form-group { margin-bottom: 16px; }
+    .contact-form label { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gray); display: block; margin-bottom: 8px; }
     .contact-form input,
     .contact-form select,
     .contact-form textarea {
       width: 100%;
-      background: rgba(255,255,255,0.04);
-      border: 1px solid rgba(255,255,255,0.1);
-      border-radius: 8px;
-      padding: 13px 16px;
-      color: var(--white);
+      background: var(--bg-2);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 11px 14px;
+      font-family: var(--font-main);
       font-size: 14px;
-      font-family: var(--font-sans);
+      color: var(--text);
       outline: none;
-      transition: border-color 0.2s;
+      transition: border-color 0.2s, box-shadow 0.2s;
       resize: vertical;
     }
     .contact-form input:focus,
     .contact-form select:focus,
-    .contact-form textarea:focus { border-color: var(--gold); }
-    .contact-form textarea { min-height: 100px; }
-    .form-submit-row { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-top: 24px; }
-    .form-disclaimer { font-size: 12px; color: var(--gray); }
+    .contact-form textarea:focus { border-color: var(--gold); box-shadow: 0 0 0 2px var(--gold-glow); }
+    .contact-form textarea { min-height: 90px; }
+    .form-submit-row { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-top: 8px; }
+    .form-disclaimer { font-family: var(--font-mono); font-size: 11px; color: var(--gray); }
 
-    /* ─── FOOTER ─── */
-    footer {
-      background: #060f1e;
-      border-top: 1px solid rgba(201,169,110,0.12);
-      padding: 64px 0 32px;
-    }
-    .footer-grid {
-      display: grid;
-      grid-template-columns: 2fr 1fr 1fr 1fr;
-      gap: 48px;
-      margin-bottom: 48px;
-    }
-    .footer-brand .logo { margin-bottom: 16px; }
-    .footer-desc { font-size: 14px; color: var(--gray); line-height: 1.8; max-width: 280px; }
-    .footer-col-title {
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--gold);
-      margin-bottom: 20px;
-    }
+    /* ── FOOTER ── */
+    footer { background: var(--bg); border-top: 1px solid var(--border); padding: 64px 0 32px; }
+    .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 48px; margin-bottom: 48px; }
+    .footer-desc { font-size: 13px; color: var(--gray-light); line-height: 1.9; max-width: 260px; margin-top: 18px; }
+    .footer-col-title { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); margin-bottom: 20px; }
     .footer-links { list-style: none; display: flex; flex-direction: column; gap: 12px; }
-    .footer-links a { color: var(--gray); font-size: 14px; text-decoration: none; transition: color 0.2s; }
+    .footer-links a { font-size: 13px; color: var(--gray-light); text-decoration: none; transition: color 0.2s; }
     .footer-links a:hover { color: var(--white); }
-    .footer-bottom {
-      border-top: 1px solid rgba(255,255,255,0.06);
-      padding-top: 24px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-    .footer-copy { font-size: 13px; color: var(--gray); }
+    .footer-divider { height: 1px; background: var(--border); margin-bottom: 24px; }
+    .footer-bottom { display: flex; align-items: center; justify-content: space-between; }
+    .footer-copy { font-family: var(--font-mono); font-size: 11px; color: var(--gray); letter-spacing: 0.06em; }
 
-    /* ─── Toast ─── */
+    /* ── Toast ── */
     .toast {
-      position: fixed;
-      bottom: 32px;
-      right: 32px;
-      background: var(--gold);
-      color: var(--navy);
-      padding: 16px 24px;
-      border-radius: 10px;
-      font-weight: 600;
-      font-size: 14px;
-      box-shadow: 0 8px 32px rgba(201,169,110,0.4);
+      position: fixed; bottom: 28px; right: 28px;
+      background: var(--panel);
+      border: 1px solid var(--border-hi);
+      border-left: 3px solid var(--gold);
+      color: var(--text);
+      padding: 14px 22px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      letter-spacing: 0.06em;
+      border-radius: var(--radius);
+      box-shadow: 0 8px 32px rgba(0,0,0,0.4);
       z-index: 999;
       display: none;
       animation: toastIn 0.3s ease;
     }
-    @keyframes toastIn { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes toastIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
 
-    /* ─── Responsive ─── */
-    @media (max-width: 900px) {
+    /* ── Responsive ── */
+    @media (max-width: 960px) {
+      .hero-inner { grid-template-columns: 1fr; }
+      .hero-right { display: none; }
       .why-grid, .contact-grid { grid-template-columns: 1fr; }
-      .why-img-wrap { height: 320px; }
+      .why-img-wrap { height: 340px; }
+      .steps { grid-template-columns: 1fr 1fr; }
       .footer-grid { grid-template-columns: 1fr 1fr; }
-      .steps { grid-template-columns: 1fr; }
-      .step + .step { border-left: none; border-top: 1px solid rgba(201,169,110,0.12); }
-      .step-arrow { display: none; }
-      .nav-links { display: none; }
+      .nav-links, .nav-status { display: none; }
     }
     @media (max-width: 600px) {
+      .steps { grid-template-columns: 1fr; }
       .footer-grid { grid-template-columns: 1fr; }
       .form-row { grid-template-columns: 1fr; }
-      .hero-stats-inner { flex-direction: column; }
-      .stat { border-left: none; border-top: 1px solid rgba(201,169,110,0.2); padding: 16px 0; }
     }
   </style>
 </head>
 <body>
 
-<!-- ═══════════════════════════════════════
-     NAVIGATION
-═══════════════════════════════════════ -->
+<!-- NAV -->
 <nav>
   <div class="container nav-inner">
     <a href="#" class="logo">
-      <div class="logo-mark">FI</div>
-      <div class="logo-text">FAK<span> IMPORT</span></div>
+      <div class="logo-icon">FI</div>
+      <div class="logo-name">FAK <span>IMPORT</span></div>
     </a>
     <ul class="nav-links">
-      <li><a href="#how">Fonctionnement</a></li>
+      <li><a href="#how">Processus</a></li>
       <li><a href="#recherche">Recherche</a></li>
       <li><a href="#marches">Marchés</a></li>
-      <li><a href="#why">Notre valeur</a></li>
-      <li><a href="#contact" class="btn btn-primary nav-cta">Nous contacter</a></li>
+      <li><a href="#why">Valeur</a></li>
     </ul>
+    <div class="nav-status">
+      <div class="status-pill"><div class="status-dot"></div>6 sources actives</div>
+      <a href="#contact" class="btn btn-gold nav-cta">Contact</a>
+    </div>
   </div>
 </nav>
 
-<!-- ═══════════════════════════════════════
-     HERO
-═══════════════════════════════════════ -->
+<!-- HERO -->
 <section id="hero">
   <div class="hero-bg"></div>
-  <div class="hero-overlay"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-vignette"></div>
   <div class="container">
-    <div class="hero-content">
-      <div class="hero-eyebrow">
-        <div class="hero-line"></div>
-        <span>Sourcing automobile européen</span>
+    <div class="hero-inner">
+      <div class="hero-left">
+        <div class="hero-eyebrow">Sourcing automobile européen</div>
+        <div class="hero-title">FAK</div>
+        <span class="hero-title-accent">IMPORT</span>
+        <p class="hero-desc">Nous interrogeons en temps réel 6 plateformes automobiles européennes pour vous trouver les meilleures offres selon vos critères.</p>
+        <div class="hero-actions">
+          <a href="#recherche" class="btn btn-gold">&#128269; Lancer une recherche</a>
+          <a href="#how" class="btn btn-ghost">Comment ça marche</a>
+        </div>
+        <div class="hero-metrics">
+          <div>
+            <div class="hero-metric-num">6+</div>
+            <div class="hero-metric-label">Plateformes</div>
+          </div>
+          <div>
+            <div class="hero-metric-num">24h</div>
+            <div class="hero-metric-label">Délai réponse</div>
+          </div>
+          <div>
+            <div class="hero-metric-num">4</div>
+            <div class="hero-metric-label">Pays couverts</div>
+          </div>
+        </div>
       </div>
-      <h1 class="hero-title">
-        Trouvez la voiture<br>
-        qu'il vous faut,<br>
-        <em>au meilleur prix.</em>
-      </h1>
-      <p class="hero-desc">
-        FAK IMPORT interroge en temps réel les plus grands marchés automobiles européens — Belgique, Allemagne, France, Pays-Bas — pour dénicher l'offre idéale selon vos critères.
-      </p>
-      <div class="hero-actions">
-        <a href="#recherche" class="btn btn-primary">
-          &#128269; Lancer une recherche
-        </a>
-        <a href="#how" class="btn btn-outline">
-          Comment ça marche
-        </a>
+
+      <div class="hero-right">
+        <div class="dashboard-panel">
+          <div class="dash-header">
+            <div class="dash-dots">
+              <div class="dash-dot"></div>
+              <div class="dash-dot"></div>
+              <div class="dash-dot"></div>
+            </div>
+            <div class="dash-title">fak-import / live-search</div>
+            <div class="dash-status"><div class="status-dot"></div>LIVE</div>
+          </div>
+          <div class="dash-body">
+            <div class="dash-sources">
+              <div class="dash-source"><span class="dash-source-name">AutoScout24 DE</span><span class="dash-source-count">1 248</span></div>
+              <div class="dash-source"><span class="dash-source-name">Mobile.de</span><span class="dash-source-count">986</span></div>
+              <div class="dash-source"><span class="dash-source-name">2ememain.be</span><span class="dash-source-count">312</span></div>
+              <div class="dash-source"><span class="dash-source-name">LaCentrale.fr</span><span class="dash-source-count">741</span></div>
+            </div>
+            <div class="dash-results">
+              <div class="dash-car">
+                <img class="dash-car-img" src="https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=120&q=70" alt="BMW" />
+                <div>
+                  <div class="dash-car-name">BMW 530d M Sport</div>
+                  <div class="dash-car-sub">2022 · 38 400 km · Mobile.de</div>
+                </div>
+                <div class="dash-car-price">34 900 €</div>
+                <div class="dash-car-badge">TOP</div>
+              </div>
+              <div class="dash-car">
+                <img class="dash-car-img" src="https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?auto=format&fit=crop&w=120&q=70" alt="Mercedes" />
+                <div>
+                  <div class="dash-car-name">Mercedes E 220d</div>
+                  <div class="dash-car-sub">2023 · 21 000 km · AutoScout24</div>
+                </div>
+                <div class="dash-car-price">41 500 €</div>
+                <div class="dash-car-badge">NEW</div>
+              </div>
+              <div class="dash-car">
+                <img class="dash-car-img" src="https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?auto=format&fit=crop&w=120&q=70" alt="Audi" />
+                <div>
+                  <div class="dash-car-name">Audi A6 Avant S-Line</div>
+                  <div class="dash-car-sub">2021 · 64 200 km · AutoScout24 BE</div>
+                </div>
+                <div class="dash-car-price">28 750 €</div>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
-  </div>
-  <div class="hero-stats container">
-    <div class="hero-stats-inner">
-      <div class="stat">
-        <div class="stat-num">6+</div>
-        <div class="stat-label">Plateformes connectées</div>
-      </div>
-      <div class="stat">
-        <div class="stat-num">24h</div>
-        <div class="stat-label">Délai de réponse moyen</div>
-      </div>
-      <div class="stat">
-        <div class="stat-num">4</div>
-        <div class="stat-label">Pays couverts</div>
-      </div>
-    </div>
-  </div>
-  <div class="hero-scroll">
-    <div class="scroll-line"></div>
-    <span>Scroll</span>
   </div>
 </section>
 
-<!-- ═══════════════════════════════════════
-     SOURCES TICKER
-═══════════════════════════════════════ -->
-<div class="sources-bar">
-  <div class="ticker-track" id="ticker">
-    <div class="ticker-item"><div class="ticker-dot"></div>AutoScout24 DE <span class="ticker-status">&#9679; Connecté</span></div>
-    <div class="ticker-item"><div class="ticker-dot"></div>Mobile.de <span class="ticker-status">&#9679; Connecté</span></div>
-    <div class="ticker-item"><div class="ticker-dot"></div>2ememain.be <span class="ticker-status">&#9679; Connecté</span></div>
-    <div class="ticker-item"><div class="ticker-dot"></div>AutoScout24 BE <span class="ticker-status">&#9679; Connecté</span></div>
-    <div class="ticker-item"><div class="ticker-dot"></div>LaCentrale.fr <span class="ticker-status">&#9679; Connecté</span></div>
-    <div class="ticker-item"><div class="ticker-dot"></div>Marktplaats.nl <span class="ticker-status">&#9679; Connecté</span></div>
-    <div class="ticker-item"><div class="ticker-dot"></div>AutoScout24 DE <span class="ticker-status">&#9679; Connecté</span></div>
-    <div class="ticker-item"><div class="ticker-dot"></div>Mobile.de <span class="ticker-status">&#9679; Connecté</span></div>
-    <div class="ticker-item"><div class="ticker-dot"></div>2ememain.be <span class="ticker-status">&#9679; Connecté</span></div>
-    <div class="ticker-item"><div class="ticker-dot"></div>AutoScout24 BE <span class="ticker-status">&#9679; Connecté</span></div>
-    <div class="ticker-item"><div class="ticker-dot"></div>LaCentrale.fr <span class="ticker-status">&#9679; Connecté</span></div>
-    <div class="ticker-item"><div class="ticker-dot"></div>Marktplaats.nl <span class="ticker-status">&#9679; Connecté</span></div>
+<!-- TICKER -->
+<div class="ticker-bar">
+  <div class="ticker-track">
+    <div class="ticker-item"><span class="t-dot"></span><span class="t-name">AutoScout24 DE</span>&nbsp;<span class="t-ok">● ACTIF</span>&nbsp;· 1 248 annonces</div>
+    <div class="ticker-item"><span class="t-dot"></span><span class="t-name">Mobile.de</span>&nbsp;<span class="t-ok">● ACTIF</span>&nbsp;· 986 annonces</div>
+    <div class="ticker-item"><span class="t-dot"></span><span class="t-name">2ememain.be</span>&nbsp;<span class="t-ok">● ACTIF</span>&nbsp;· 312 annonces</div>
+    <div class="ticker-item"><span class="t-dot"></span><span class="t-name">AutoScout24 BE</span>&nbsp;<span class="t-ok">● ACTIF</span>&nbsp;· 289 annonces</div>
+    <div class="ticker-item"><span class="t-dot"></span><span class="t-name">LaCentrale.fr</span>&nbsp;<span class="t-ok">● ACTIF</span>&nbsp;· 741 annonces</div>
+    <div class="ticker-item"><span class="t-dot"></span><span class="t-name">Marktplaats.nl</span>&nbsp;<span class="t-ok">● ACTIF</span>&nbsp;· 412 annonces</div>
+    <div class="ticker-item"><span class="t-dot"></span><span class="t-name">AutoScout24 DE</span>&nbsp;<span class="t-ok">● ACTIF</span>&nbsp;· 1 248 annonces</div>
+    <div class="ticker-item"><span class="t-dot"></span><span class="t-name">Mobile.de</span>&nbsp;<span class="t-ok">● ACTIF</span>&nbsp;· 986 annonces</div>
+    <div class="ticker-item"><span class="t-dot"></span><span class="t-name">2ememain.be</span>&nbsp;<span class="t-ok">● ACTIF</span>&nbsp;· 312 annonces</div>
+    <div class="ticker-item"><span class="t-dot"></span><span class="t-name">AutoScout24 BE</span>&nbsp;<span class="t-ok">● ACTIF</span>&nbsp;· 289 annonces</div>
+    <div class="ticker-item"><span class="t-dot"></span><span class="t-name">LaCentrale.fr</span>&nbsp;<span class="t-ok">● ACTIF</span>&nbsp;· 741 annonces</div>
+    <div class="ticker-item"><span class="t-dot"></span><span class="t-name">Marktplaats.nl</span>&nbsp;<span class="t-ok">● ACTIF</span>&nbsp;· 412 annonces</div>
   </div>
 </div>
 
-<!-- ═══════════════════════════════════════
-     HOW IT WORKS
-═══════════════════════════════════════ -->
+<!-- HOW -->
 <section id="how">
   <div class="container">
-    <div class="tag">Processus</div>
-    <h2 class="section-title">Comment ça fonctionne ?</h2>
-    <p class="section-sub">Un processus simple et transparent, de la définition de vos critères à la livraison de votre véhicule.</p>
+    <div class="section-header">
+      <span class="chip">Processus</span>
+      <h2 class="section-title">Comment ça <span>fonctionne</span> ?</h2>
+      <p class="section-sub">Un accompagnement sur mesure de la définition des critères à la remise des clés.</p>
+    </div>
     <div class="steps">
       <div class="step">
-        <div class="step-num">01</div>
-        <div class="step-icon">&#127919;</div>
+        <div class="step-line"></div>
+        <div class="step-num">// 01</div>
+        <div class="step-icon">🎯</div>
         <div class="step-title">Définissez vos critères</div>
-        <p class="step-desc">Marque, modèle, budget, kilométrage, année, carburant, boîte de vitesses — vous précisez, nous écoutons. Plus vos critères sont clairs, plus nos résultats sont pertinents.</p>
-        <div class="step-arrow">&#8594;</div>
+        <p class="step-desc">Marque, modèle, budget, kilométrage, carburant — vous précisez vos exigences, nous les enregistrons.</p>
       </div>
       <div class="step">
-        <div class="step-num">02</div>
-        <div class="step-icon">&#128202;</div>
-        <div class="step-title">On interroge les marchés</div>
-        <p class="step-desc">Notre interface interroge en simultané AutoScout24, Mobile.de, 2ememain, LaCentrale et d'autres plateformes européennes pour recenser toutes les offres correspondantes.</p>
-        <div class="step-arrow">&#8594;</div>
+        <div class="step-line"></div>
+        <div class="step-num">// 02</div>
+        <div class="step-icon">📡</div>
+        <div class="step-title">Scan des marchés</div>
+        <p class="step-desc">Notre système interroge en simultané 6 plateformes européennes pour recenser toutes les offres.</p>
       </div>
       <div class="step">
-        <div class="step-num">03</div>
-        <div class="step-icon">&#128269;</div>
+        <div class="step-line"></div>
+        <div class="step-num">// 03</div>
+        <div class="step-icon">🔍</div>
         <div class="step-title">Analyse & sélection</div>
-        <p class="step-desc">Nous filtrons les meilleures offres selon le rapport qualité/prix, l'historique du véhicule et la fiabilité du vendeur. Seules les opportunités réelles vous sont présentées.</p>
-        <div class="step-arrow">&#8594;</div>
+        <p class="step-desc">Nous qualifions les meilleures opportunités selon rapport qualité/prix et fiabilité du vendeur.</p>
       </div>
       <div class="step">
-        <div class="step-num">04</div>
-        <div class="step-icon">&#9989;</div>
-        <div class="step-title">Vous décidez & on conclut</div>
-        <p class="step-desc">Vous validez l'offre retenue. Nous gérons la négociation, les vérifications techniques et les démarches administratives. Votre véhicule arrive prêt à rouler.</p>
+        <div class="step-line"></div>
+        <div class="step-num">// 04</div>
+        <div class="step-icon">✅</div>
+        <div class="step-title">Vous décidez</div>
+        <p class="step-desc">Vous validez l'offre. Nous gérons négociation, vérifications et démarches administratives.</p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ═══════════════════════════════════════
-     SEARCH INTERFACE
-═══════════════════════════════════════ -->
+<!-- SEARCH -->
 <section id="recherche">
   <div class="container">
-    <div class="tag">Interface de recherche</div>
-    <h2 class="section-title">Trouvez votre véhicule</h2>
-    <p class="section-sub">Renseignez vos critères et laissez notre système interroger les marchés européens en temps réel.</p>
-
+    <div class="section-header">
+      <span class="chip">Interface de recherche</span>
+      <h2 class="section-title">Trouvez votre <span>véhicule</span></h2>
+      <p class="section-sub">Renseignez vos critères et laissez notre système interroger les marchés européens.</p>
+    </div>
     <div class="search-panel">
-      <!-- Header -->
       <div class="search-header">
         <div class="search-header-left">
           <div>
             <div class="search-header-title">Moteur de recherche multi-plateformes</div>
-            <div class="search-header-sub">Interrogation simultanée de 6 sources professionnelles</div>
+            <div class="search-header-sub">// 6 sources · interrogation simultanée</div>
           </div>
         </div>
-        <div class="live-badge">
-          <div class="live-dot"></div>
-          CONNEXIONS ACTIVES
-        </div>
+        <div class="live-badge"><div class="live-dot"></div>6 connexions actives</div>
       </div>
-
-      <!-- Source tabs -->
       <div class="source-tabs">
-        <div class="source-tab active">Tous les marchés <span class="source-count">6</span></div>
-        <div class="source-tab">AutoScout24 DE <span class="source-count">&#9679;</span></div>
-        <div class="source-tab">Mobile.de <span class="source-count">&#9679;</span></div>
-        <div class="source-tab">2ememain.be <span class="source-count">&#9679;</span></div>
-        <div class="source-tab">AutoScout24 BE <span class="source-count">&#9679;</span></div>
-        <div class="source-tab">LaCentrale.fr <span class="source-count">&#9679;</span></div>
-        <div class="source-tab">Marktplaats.nl <span class="source-count">&#9679;</span></div>
+        <div class="source-tab active">Tous</div>
+        <div class="source-tab">AutoScout24 DE</div>
+        <div class="source-tab">Mobile.de</div>
+        <div class="source-tab">2ememain.be</div>
+        <div class="source-tab">AutoScout24 BE</div>
+        <div class="source-tab">LaCentrale.fr</div>
+        <div class="source-tab">Marktplaats.nl</div>
       </div>
-
-      <!-- Form -->
-      <form class="search-form" id="searchForm" onsubmit="doSearch(event)">
-        <div class="form-group">
-          <label>Marque</label>
+      <form class="search-form" id="searchForm">
+        <div class="form-group"><label>Marque</label>
           <select id="brand">
-            <option value="">Toutes les marques</option>
-            <option>BMW</option>
-            <option>Mercedes-Benz</option>
-            <option>Audi</option>
-            <option>Volkswagen</option>
-            <option>Porsche</option>
-            <option>Volvo</option>
-            <option>Tesla</option>
-            <option>Toyota</option>
-            <option>Ford</option>
-            <option>Peugeot</option>
-            <option>Renault</option>
-          </select>
-        </div>
-        <div class="form-group">
-          <label>Modèle</label>
-          <select id="model">
-            <option value="">Tous les modèles</option>
-            <option>Série 3 / Série 5</option>
-            <option>Classe C / Classe E</option>
-            <option>A4 / A6 / Q5</option>
-            <option>Golf / Passat / Tiguan</option>
-            <option>911 / Cayenne</option>
-          </select>
-        </div>
-        <div class="form-group">
-          <label>Budget max (€)</label>
-          <input type="number" id="budget" placeholder="Ex : 35 000" min="1000" step="500" />
-        </div>
-        <div class="form-group">
-          <label>Kilométrage max</label>
-          <select id="km">
-            <option value="">Sans limite</option>
-            <option value="20000">&lt; 20 000 km</option>
-            <option value="50000">&lt; 50 000 km</option>
-            <option value="100000">&lt; 100 000 km</option>
-            <option value="150000">&lt; 150 000 km</option>
-          </select>
-        </div>
-        <div class="form-group">
-          <label>Année min</label>
-          <select id="year">
-            <option value="">Sans limite</option>
-            <option>2024</option>
-            <option>2023</option>
-            <option>2022</option>
-            <option>2021</option>
-            <option>2020</option>
-            <option>2019</option>
-            <option>2018</option>
-            <option>2017</option>
-          </select>
-        </div>
-        <div class="form-group">
-          <label>Carburant</label>
-          <select id="fuel">
-            <option value="">Tous</option>
-            <option>Essence</option>
-            <option>Diesel</option>
-            <option>Hybride</option>
-            <option>Électrique</option>
-          </select>
-        </div>
-        <div class="form-group">
-          <label>Boîte de vitesses</label>
-          <select id="gearbox">
             <option value="">Toutes</option>
-            <option>Automatique</option>
-            <option>Manuelle</option>
+            <option>BMW</option><option>Mercedes-Benz</option><option>Audi</option>
+            <option>Volkswagen</option><option>Porsche</option><option>Volvo</option>
+            <option>Tesla</option><option>Toyota</option><option>Ford</option>
           </select>
         </div>
-        <div class="form-group">
-          <label>Pays source</label>
-          <select id="country">
-            <option value="">Tous pays</option>
-            <option>Allemagne 🇩🇪</option>
-            <option>Belgique 🇧🇪</option>
-            <option>France 🇫🇷</option>
-            <option>Pays-Bas 🇳🇱</option>
-          </select>
+        <div class="form-group"><label>Modèle</label>
+          <select><option value="">Tous</option><option>Série 3 / Série 5</option><option>Classe C / E</option><option>A4 / A6 / Q5</option><option>Golf / Passat</option><option>911 / Cayenne</option></select>
+        </div>
+        <div class="form-group"><label>Budget max (€)</label><input type="number" placeholder="35 000" /></div>
+        <div class="form-group"><label>Kilométrage max</label>
+          <select><option value="">Sans limite</option><option>&lt; 20 000 km</option><option>&lt; 50 000 km</option><option>&lt; 100 000 km</option><option>&lt; 150 000 km</option></select>
+        </div>
+        <div class="form-group"><label>Année min</label>
+          <select><option value="">Sans limite</option><option>2024</option><option>2023</option><option>2022</option><option>2021</option><option>2020</option><option>2019</option></select>
+        </div>
+        <div class="form-group"><label>Carburant</label>
+          <select><option value="">Tous</option><option>Essence</option><option>Diesel</option><option>Hybride</option><option>Électrique</option></select>
+        </div>
+        <div class="form-group"><label>Boîte</label>
+          <select><option value="">Toutes</option><option>Automatique</option><option>Manuelle</option></select>
+        </div>
+        <div class="form-group"><label>Pays source</label>
+          <select><option value="">Tous</option><option>Allemagne 🇩🇪</option><option>Belgique 🇧🇪</option><option>France 🇫🇷</option><option>Pays-Bas 🇳🇱</option></select>
         </div>
       </form>
-
       <div class="search-actions">
-        <button class="btn btn-primary" onclick="doSearch(event)">
-          &#128269; Rechercher sur tous les marchés
-        </button>
-        <button class="btn btn-outline" onclick="resetForm()">
-          &#8635; Réinitialiser
-        </button>
-        <span class="search-note">Résultats sur <strong>6 plateformes</strong> en simultané</span>
+        <button class="btn btn-gold" onclick="doSearch(event)">&#128269; Lancer la recherche</button>
+        <button class="btn btn-ghost" onclick="resetForm()">&#8635; Reset</button>
+        <span class="search-note">// résultats sur <strong>6 plateformes</strong> en simultané</span>
       </div>
-
-      <!-- Results area -->
       <div class="results-area" id="resultsArea">
         <div class="results-header">
-          <div class="results-count">
-            <strong id="resultCount">47</strong> offres trouvées sur 6 plateformes
-          </div>
-          <div class="results-sort">
-            Trier par :
-            <select>
-              <option>Meilleur rapport qualité/prix</option>
-              <option>Prix croissant</option>
-              <option>Prix décroissant</option>
-              <option>Kilométrage croissant</option>
-              <option>Année décroissante</option>
-            </select>
+          <div class="results-count"><strong id="resultCount">47</strong> offres trouvées</div>
+          <div class="results-sort">Trier :
+            <select><option>Meilleur rapport Q/P</option><option>Prix croissant</option><option>Prix décroissant</option><option>Km croissant</option><option>Année décroissante</option></select>
           </div>
         </div>
-
-        <div class="cars-grid" id="carsGrid">
-          <!-- Cards injected by JS -->
-        </div>
-
+        <div class="cars-grid" id="carsGrid"></div>
         <div class="results-footer">
-          <p>Affichage des 6 meilleures offres sélectionnées sur <a href="#">47 résultats</a> au total.</p>
-          <p style="margin-top:8px;">&#128222; Pour recevoir l'intégralité des résultats, <a href="#contact">contactez-nous.</a></p>
+          <p>6 meilleures offres affichées sur <a href="#">47 résultats</a> · <a href="#contact">Voir tout →</a></p>
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ═══════════════════════════════════════
-     MARKETS
-═══════════════════════════════════════ -->
+<!-- MARKETS -->
 <section id="marches">
   <div class="container">
-    <div class="tag">Couverture</div>
-    <h2 class="section-title">Nos marchés connectés</h2>
+    <div class="section-header">
+      <span class="chip">Couverture</span>
+      <h2 class="section-title">Marchés <span>connectés</span></h2>
+      <p class="section-sub">5 pays, 6 plateformes professionnelles interrogées en temps réel.</p>
+    </div>
     <div class="markets-grid">
-      <div class="market-card">
-        <div class="market-flag">🇩🇪</div>
-        <div class="market-country">Allemagne</div>
-        <div class="market-site">AutoScout24 DE · Mobile.de</div>
-        <div class="market-count">+1,2M d'annonces actives</div>
-        <div class="market-live"><span>&#9679;</span> Connexion active</div>
-      </div>
-      <div class="market-card">
-        <div class="market-flag">🇧🇪</div>
-        <div class="market-country">Belgique</div>
-        <div class="market-site">AutoScout24 BE · 2ememain.be</div>
-        <div class="market-count">+320K d'annonces actives</div>
-        <div class="market-live"><span>&#9679;</span> Connexion active</div>
-      </div>
-      <div class="market-card">
-        <div class="market-flag">🇫🇷</div>
-        <div class="market-country">France</div>
-        <div class="market-site">LaCentrale.fr · Leboncoin</div>
-        <div class="market-count">+850K d'annonces actives</div>
-        <div class="market-live"><span>&#9679;</span> Connexion active</div>
-      </div>
-      <div class="market-card">
-        <div class="market-flag">🇳🇱</div>
-        <div class="market-country">Pays-Bas</div>
-        <div class="market-site">Marktplaats.nl</div>
-        <div class="market-count">+290K d'annonces actives</div>
-        <div class="market-live"><span>&#9679;</span> Connexion active</div>
-      </div>
-      <div class="market-card">
-        <div class="market-flag">🇱🇺</div>
-        <div class="market-country">Luxembourg</div>
-        <div class="market-site">Autoscout24 LU</div>
-        <div class="market-count">+45K d'annonces actives</div>
-        <div class="market-live"><span>&#9679;</span> Connexion active</div>
-      </div>
-      <div class="market-card">
-        <div class="market-flag">🌍</div>
-        <div class="market-country">Expansion en cours</div>
-        <div class="market-site">Espagne · Italie · Portugal</div>
-        <div class="market-count">Bientôt disponible</div>
-        <div class="market-live" style="color: var(--gold)"><span>&#9679;</span> En intégration</div>
-      </div>
+      <div class="market-card"><div class="market-flag">🇩🇪</div><div class="market-country">Allemagne</div><div class="market-site">AutoScout24 · Mobile.de</div><div class="market-count">+1,2M annonces</div><div class="market-live">● ACTIF</div></div>
+      <div class="market-card"><div class="market-flag">🇧🇪</div><div class="market-country">Belgique</div><div class="market-site">AutoScout24 · 2ememain</div><div class="market-count">+320K annonces</div><div class="market-live">● ACTIF</div></div>
+      <div class="market-card"><div class="market-flag">🇫🇷</div><div class="market-country">France</div><div class="market-site">LaCentrale · Leboncoin</div><div class="market-count">+850K annonces</div><div class="market-live">● ACTIF</div></div>
+      <div class="market-card"><div class="market-flag">🇳🇱</div><div class="market-country">Pays-Bas</div><div class="market-site">Marktplaats.nl</div><div class="market-count">+290K annonces</div><div class="market-live">● ACTIF</div></div>
+      <div class="market-card"><div class="market-flag">🇱🇺</div><div class="market-country">Luxembourg</div><div class="market-site">AutoScout24 LU</div><div class="market-count">+45K annonces</div><div class="market-live">● ACTIF</div></div>
+      <div class="market-card"><div class="market-flag">🌍</div><div class="market-country">En expansion</div><div class="market-site">ES · IT · PT</div><div class="market-count">Bientôt</div><div class="market-live" style="color:var(--gray)">● EN COURS</div></div>
     </div>
   </div>
 </section>
 
-<!-- ═══════════════════════════════════════
-     WHY FAK IMPORT
-═══════════════════════════════════════ -->
+<!-- WHY -->
 <section id="why">
   <div class="container">
     <div class="why-grid">
       <div class="why-img-wrap">
-        <img src="https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=900&q=80" alt="Inspection véhicule premium" />
+        <img src="https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=900&q=80" alt="Inspection" />
         <div class="why-img-overlay"></div>
-        <div class="why-card">
-          <div class="why-card-num">200+</div>
-          <div class="why-card-label">Véhicules sourcés avec succès</div>
+        <div class="why-scan"></div>
+        <div class="why-overlay-card">
+          <div class="why-overlay-num">200+</div>
+          <div class="why-overlay-label">Véhicules sourcés</div>
         </div>
       </div>
       <div>
-        <div class="tag">Pourquoi nous</div>
-        <h2 class="section-title">L'expertise qui fait<br>la différence</h2>
-        <p class="section-sub" style="margin-bottom: 40px;">Chercher soi-même sur une dizaine de sites prend des heures. Nous le faisons pour vous — avec méthode, rigueur et connaissance du marché européen.</p>
-        <div class="why-points">
+        <span class="chip">Pourquoi nous</span>
+        <h2 class="section-title">L'expertise qui fait<br><span>la différence</span></h2>
+        <div class="why-points" style="margin-top:40px;">
           <div class="why-point">
-            <div class="why-icon">&#128506;</div>
-            <div>
-              <div class="why-point-title">Accès aux marchés étrangers</div>
-              <p class="why-point-desc">Les meilleures opportunités sont souvent en Allemagne ou aux Pays-Bas. Nous levons les barrières linguistiques et logistiques pour vous.</p>
-            </div>
+            <div class="why-num">// 01</div>
+            <div><div class="why-point-title">Accès aux marchés étrangers</div><p class="why-point-desc">Les meilleures opportunités sont souvent en Allemagne ou aux Pays-Bas. Nous levons les barrières linguistiques et logistiques.</p></div>
           </div>
           <div class="why-point">
-            <div class="why-icon">&#9201;</div>
-            <div>
-              <div class="why-point-title">Gain de temps considérable</div>
-              <p class="why-point-desc">Fini les heures de recherches infructueuses. En 48h, vous avez une sélection d'offres qualifiées, prêtes à être évaluées.</p>
-            </div>
+            <div class="why-num">// 02</div>
+            <div><div class="why-point-title">Gain de temps considérable</div><p class="why-point-desc">En 24h, vous recevez une sélection qualifiée de véhicules correspondant exactement à vos critères.</p></div>
           </div>
           <div class="why-point">
-            <div class="why-icon">&#128176;</div>
-            <div>
-              <div class="why-point-title">Négociation et économies réelles</div>
-              <p class="why-point-desc">Notre connaissance des prix du marché nous permet de négocier efficacement. Les écarts de prix entre pays peuvent atteindre 15 à 25% pour un même véhicule.</p>
-            </div>
+            <div class="why-num">// 03</div>
+            <div><div class="why-point-title">Négociation & économies</div><p class="why-point-desc">Les écarts de prix entre pays atteignent 15 à 25% pour un même véhicule. Nous négocions pour vous.</p></div>
           </div>
           <div class="why-point">
-            <div class="why-icon">&#128203;</div>
-            <div>
-              <div class="why-point-title">Démarches administratives gérées</div>
-              <p class="why-point-desc">Contrôle technique, immatriculation belge, vérification Carfax/AutoCheck : nous prenons en charge l'ensemble des formalités.</p>
-            </div>
+            <div class="why-num">// 04</div>
+            <div><div class="why-point-title">Démarches administratives</div><p class="why-point-desc">Contrôle technique, immatriculation, Carfax — nous prenons en charge l'ensemble des formalités.</p></div>
           </div>
         </div>
       </div>
@@ -1221,294 +1105,121 @@
   </div>
 </section>
 
-<!-- ═══════════════════════════════════════
-     CONTACT
-═══════════════════════════════════════ -->
+<!-- CONTACT -->
 <section id="contact">
   <div class="container">
     <div class="contact-grid">
       <div class="contact-info">
         <div>
-          <div class="tag">Contact</div>
-          <h2 class="contact-info-title">Démarrez votre<br><span class="gold">mission de sourcing</span></h2>
+          <span class="chip">Contact</span>
+          <h2 class="contact-info-title">Démarrez votre<br><span>mission de sourcing</span></h2>
         </div>
-        <p class="contact-info-desc">
-          Décrivez le véhicule que vous recherchez et votre budget. Nous vous revenons sous 24h avec une première sélection d'opportunités identifiées sur les marchés européens.
-        </p>
-        <div style="display: flex; flex-direction: column; gap: 20px;">
-          <div class="contact-item">
-            <div class="contact-item-icon">&#128222;</div>
-            <div class="contact-item-text">
-              <div class="contact-item-label">Téléphone</div>
-              +32 (0) 4XX XXX XXX
-            </div>
-          </div>
-          <div class="contact-item">
-            <div class="contact-item-icon">&#128140;</div>
-            <div class="contact-item-text">
-              <div class="contact-item-label">Email</div>
-              contact@fakimport.be
-            </div>
-          </div>
-          <div class="contact-item">
-            <div class="contact-item-icon">&#128205;</div>
-            <div class="contact-item-text">
-              <div class="contact-item-label">Localisation</div>
-              Belgique — interventions toute l'Europe
-            </div>
-          </div>
+        <p class="contact-info-desc">Décrivez le véhicule recherché et votre budget. Réponse sous 24h avec une première sélection d'opportunités.</p>
+        <div style="display:flex;flex-direction:column;gap:16px;">
+          <div class="contact-item"><div class="contact-item-icon">📞</div><div><div class="contact-item-label">Téléphone</div><div class="contact-item-val">+32 (0) 4XX XXX XXX</div></div></div>
+          <div class="contact-item"><div class="contact-item-icon">✉️</div><div><div class="contact-item-label">Email</div><div class="contact-item-val">contact@fakimport.be</div></div></div>
+          <div class="contact-item"><div class="contact-item-icon">📍</div><div><div class="contact-item-label">Localisation</div><div class="contact-item-val">Belgique — toute l'Europe</div></div></div>
         </div>
       </div>
-
-      <div class="contact-form">
-        <div class="contact-form-title">Votre demande de mission</div>
-        <form onsubmit="submitContact(event)">
-          <div class="form-row">
-            <div class="form-group">
-              <label>Prénom</label>
-              <input type="text" placeholder="Jean" required />
+      <div class="contact-form-panel">
+        <div class="contact-form-header">
+          <div><div class="contact-form-header-title">Demande de mission</div><div class="contact-form-header-sub">// réponse sous 24h · sans engagement</div></div>
+          <div class="live-badge"><div class="live-dot"></div>Disponible</div>
+        </div>
+        <div class="contact-form">
+          <form onsubmit="submitContact(event)">
+            <div class="form-row">
+              <div class="form-group"><label>Prénom</label><input type="text" placeholder="Jean" /></div>
+              <div class="form-group"><label>Nom</label><input type="text" placeholder="Dupont" /></div>
             </div>
-            <div class="form-group">
-              <label>Nom</label>
-              <input type="text" placeholder="Dupont" required />
+            <div class="form-row">
+              <div class="form-group"><label>Email</label><input type="email" placeholder="jean@email.com" /></div>
+              <div class="form-group"><label>Téléphone</label><input type="tel" placeholder="+32 4XX XXX XXX" /></div>
             </div>
-          </div>
-          <div class="form-row">
-            <div class="form-group">
-              <label>Email</label>
-              <input type="email" placeholder="jean@email.com" required />
+            <div class="form-group"><label>Véhicule recherché</label><input type="text" placeholder="Ex : BMW Série 5 Diesel Automatique" /></div>
+            <div class="form-row">
+              <div class="form-group"><label>Budget max (€)</label><input type="number" placeholder="35 000" /></div>
+              <div class="form-group"><label>Délai</label><select><option>Flexible</option><option>Dans le mois</option><option>Sous 2 semaines</option><option>Urgent</option></select></div>
             </div>
-            <div class="form-group">
-              <label>Téléphone</label>
-              <input type="tel" placeholder="+32 4XX XXX XXX" />
+            <div class="form-group"><label>Précisions</label><textarea placeholder="Couleur, options, historique souhaité..."></textarea></div>
+            <div class="form-submit-row">
+              <button type="submit" class="btn btn-gold">Envoyer →</button>
+              <span class="form-disclaimer">// aucun engagement · réponse &lt; 24h</span>
             </div>
-          </div>
-          <div class="form-group">
-            <label>Véhicule recherché</label>
-            <input type="text" placeholder="Ex : BMW Série 5 Diesel Automatique" />
-          </div>
-          <div class="form-row">
-            <div class="form-group">
-              <label>Budget max (€)</label>
-              <input type="number" placeholder="35 000" />
-            </div>
-            <div class="form-group">
-              <label>Délai souhaité</label>
-              <select>
-                <option>Flexible</option>
-                <option>Dans le mois</option>
-                <option>Sous 2 semaines</option>
-                <option>Urgent (&lt; 1 semaine)</option>
-              </select>
-            </div>
-          </div>
-          <div class="form-group">
-            <label>Précisions complémentaires</label>
-            <textarea placeholder="Couleur souhaitée, options indispensables, historique du véhicule, etc."></textarea>
-          </div>
-          <div class="form-submit-row">
-            <button type="submit" class="btn btn-primary">Envoyer ma demande &#10142;</button>
-            <span class="form-disclaimer">Réponse sous 24h · Aucun engagement</span>
-          </div>
-        </form>
+          </form>
+        </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ═══════════════════════════════════════
-     FOOTER
-═══════════════════════════════════════ -->
+<!-- FOOTER -->
 <footer>
   <div class="container">
     <div class="footer-grid">
-      <div class="footer-brand">
-        <a href="#" class="logo">
-          <div class="logo-mark">FI</div>
-          <div class="logo-text">FAK<span> IMPORT</span></div>
-        </a>
-        <p class="footer-desc" style="margin-top:16px;">
-          Spécialiste du sourcing automobile européen. Nous dénichons les meilleures offres sur les marchés belge, allemand, français et néerlandais.
-        </p>
-      </div>
       <div>
-        <div class="footer-col-title">Navigation</div>
-        <ul class="footer-links">
-          <li><a href="#how">Fonctionnement</a></li>
-          <li><a href="#recherche">Recherche</a></li>
-          <li><a href="#marches">Marchés couverts</a></li>
-          <li><a href="#why">Notre valeur ajoutée</a></li>
-          <li><a href="#contact">Contact</a></li>
-        </ul>
+        <a href="#" class="logo"><div class="logo-icon">FI</div><div class="logo-name">FAK <span>IMPORT</span></div></a>
+        <p class="footer-desc">Spécialiste du sourcing automobile européen. Belgique, Allemagne, France, Pays-Bas.</p>
       </div>
-      <div>
-        <div class="footer-col-title">Marchés</div>
-        <ul class="footer-links">
-          <li><a href="#">Allemagne 🇩🇪</a></li>
-          <li><a href="#">Belgique 🇧🇪</a></li>
-          <li><a href="#">France 🇫🇷</a></li>
-          <li><a href="#">Pays-Bas 🇳🇱</a></li>
-          <li><a href="#">Luxembourg 🇱🇺</a></li>
-        </ul>
-      </div>
-      <div>
-        <div class="footer-col-title">Légal</div>
-        <ul class="footer-links">
-          <li><a href="#">Mentions légales</a></li>
-          <li><a href="#">Politique de confidentialité</a></li>
-          <li><a href="#">Conditions générales</a></li>
-          <li><a href="#">Cookies</a></li>
-        </ul>
-      </div>
+      <div><div class="footer-col-title">// Navigation</div><ul class="footer-links"><li><a href="#how">Processus</a></li><li><a href="#recherche">Recherche</a></li><li><a href="#marches">Marchés</a></li><li><a href="#why">Valeur ajoutée</a></li><li><a href="#contact">Contact</a></li></ul></div>
+      <div><div class="footer-col-title">// Marchés</div><ul class="footer-links"><li><a href="#">Allemagne 🇩🇪</a></li><li><a href="#">Belgique 🇧🇪</a></li><li><a href="#">France 🇫🇷</a></li><li><a href="#">Pays-Bas 🇳🇱</a></li><li><a href="#">Luxembourg 🇱🇺</a></li></ul></div>
+      <div><div class="footer-col-title">// Légal</div><ul class="footer-links"><li><a href="#">Mentions légales</a></li><li><a href="#">Confidentialité</a></li><li><a href="#">CGU</a></li><li><a href="#">Cookies</a></li></ul></div>
     </div>
-    <div class="divider"></div>
-    <div class="footer-bottom" style="margin-top: 24px;">
-      <div class="footer-copy">&copy; 2025 FAK IMPORT — Tous droits réservés</div>
+    <div class="footer-divider"></div>
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2025 FAK IMPORT</div>
       <div class="footer-copy">Belgique · Sourcing automobile européen</div>
     </div>
   </div>
 </footer>
 
-<!-- Toast -->
 <div class="toast" id="toast"></div>
 
-<!-- ═══════════════════════════════════════
-     JAVASCRIPT
-═══════════════════════════════════════ -->
 <script>
-  // ── Car data (simulated) ──
   const CARS = [
-    {
-      name: 'BMW Série 5 530d',
-      sub: '2022 · Diesel · Automatique · M Sport',
-      km: '38 400',
-      year: 2022,
-      price: '34 900',
-      source: 'Mobile.de',
-      country: '🇩🇪 Allemagne',
-      badge: 'best',
-      badgeLabel: 'Meilleure offre',
-      img: 'https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=700&q=80'
-    },
-    {
-      name: 'Mercedes-Benz Classe E 220d',
-      sub: '2023 · Diesel · Automatique · Avantgarde',
-      km: '21 000',
-      year: 2023,
-      price: '41 500',
-      source: 'AutoScout24 DE',
-      country: '🇩🇪 Allemagne',
-      badge: 'new',
-      badgeLabel: 'Récent',
-      img: 'https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?auto=format&fit=crop&w=700&q=80'
-    },
-    {
-      name: 'Audi A6 Avant 40 TDI',
-      sub: '2021 · Diesel · Automatique · S-Line',
-      km: '64 200',
-      year: 2021,
-      price: '28 750',
-      source: 'AutoScout24 BE',
-      country: '🇧🇪 Belgique',
-      badge: null,
-      img: 'https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?auto=format&fit=crop&w=700&q=80'
-    },
-    {
-      name: 'Volkswagen Tiguan 2.0 TDI',
-      sub: '2022 · Diesel · Automatique · R-Line',
-      km: '44 800',
-      year: 2022,
-      price: '27 900',
-      source: '2ememain.be',
-      country: '🇧🇪 Belgique',
-      badge: null,
-      img: 'https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=700&q=80'
-    },
-    {
-      name: 'Porsche Cayenne E-Hybrid',
-      sub: '2020 · Hybride · Automatique · Sport Chrono',
-      km: '52 300',
-      year: 2020,
-      price: '62 000',
-      source: 'Mobile.de',
-      country: '🇩🇪 Allemagne',
-      badge: 'hot',
-      badgeLabel: 'Rare sur le marché',
-      img: 'https://images.unsplash.com/photo-1544636331-e26879cd4d9b?auto=format&fit=crop&w=700&q=80'
-    },
-    {
-      name: 'Volvo XC60 B5 AWD',
-      sub: '2023 · Hybride léger · Automatique · R-Design',
-      km: '18 600',
-      year: 2023,
-      price: '46 200',
-      source: 'Marktplaats.nl',
-      country: '🇳🇱 Pays-Bas',
-      badge: 'new',
-      badgeLabel: 'Faible km',
-      img: 'https://images.unsplash.com/photo-1562911791-c7a97b729ec5?auto=format&fit=crop&w=700&q=80'
-    }
+    { name: 'BMW Série 5 530d', sub: '2022 · DIESEL · AUTO · M SPORT', km: '38 400', price: '34 900', source: 'Mobile.de', country: '🇩🇪 Allemagne', badge: 'best', badgeLabel: 'Top offre', img: 'https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=700&q=80' },
+    { name: 'Mercedes-Benz E 220d', sub: '2023 · DIESEL · AUTO · AVANTGARDE', km: '21 000', price: '41 500', source: 'AutoScout24 DE', country: '🇩🇪 Allemagne', badge: 'new', badgeLabel: 'Récent', img: 'https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?auto=format&fit=crop&w=700&q=80' },
+    { name: 'Audi A6 Avant 40 TDI', sub: '2021 · DIESEL · AUTO · S-LINE', km: '64 200', price: '28 750', source: 'AutoScout24 BE', country: '🇧🇪 Belgique', badge: null, img: 'https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?auto=format&fit=crop&w=700&q=80' },
+    { name: 'Volkswagen Tiguan TDI', sub: '2022 · DIESEL · AUTO · R-LINE', km: '44 800', price: '27 900', source: '2ememain.be', country: '🇧🇪 Belgique', badge: null, img: 'https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=700&q=80' },
+    { name: 'Porsche Cayenne E-Hybrid', sub: '2020 · HYBRIDE · AUTO · SPORT CHRONO', km: '52 300', price: '62 000', source: 'Mobile.de', country: '🇩🇪 Allemagne', badge: 'hot', badgeLabel: 'Rare', img: 'https://images.unsplash.com/photo-1544636331-e26879cd4d9b?auto=format&fit=crop&w=700&q=80' },
+    { name: 'Volvo XC60 B5 AWD', sub: '2023 · HYBRIDE · AUTO · R-DESIGN', km: '18 600', price: '46 200', source: 'Marktplaats.nl', country: '🇳🇱 Pays-Bas', badge: 'new', badgeLabel: 'Faible km', img: 'https://images.unsplash.com/photo-1562911791-c7a97b729ec5?auto=format&fit=crop&w=700&q=80' }
   ];
 
   function buildCard(car) {
-    const badgeHtml = car.badge ? `<div class="car-badge badge-${car.badge}">${car.badgeLabel}</div>` : '';
-    return `
-      <div class="car-card">
-        <div class="car-img-wrap">
-          <img src="${car.img}" alt="${car.name}" loading="lazy" />
-          ${badgeHtml}
-          <div class="car-source">${car.source}</div>
-        </div>
-        <div class="car-body">
-          <div class="car-name">${car.name}</div>
-          <div class="car-sub">${car.sub}</div>
-          <div class="car-specs">
-            <div class="car-spec"><span class="car-spec-icon">&#128205;</span>${car.country}</div>
-            <div class="car-spec"><span class="car-spec-icon">&#128336;</span>${car.km} km</div>
-          </div>
-          <div class="car-footer">
-            <div>
-              <div class="car-price">${car.price} €</div>
-              <div class="car-price-sub">Prix constaté sur la source</div>
-            </div>
-            <div class="car-cta">Voir l'offre &#10142;</div>
-          </div>
-        </div>
+    const badge = car.badge ? `<div class="car-badge badge-${car.badge}">${car.badgeLabel}</div>` : '';
+    return `<div class="car-card">
+      <div class="car-img-wrap"><img src="${car.img}" alt="${car.name}" loading="lazy" />${badge}<div class="car-source">${car.source}</div></div>
+      <div class="car-body">
+        <div class="car-name">${car.name}</div>
+        <div class="car-sub">${car.sub}</div>
+        <div class="car-specs"><div class="car-spec">📍 ${car.country}</div><div class="car-spec">🕐 ${car.km} km</div></div>
+        <div class="car-footer"><div><div class="car-price">${car.price} €</div><div class="car-price-sub">Prix source</div></div><div class="car-cta">Voir →</div></div>
       </div>
-    `;
+    </div>`;
   }
 
-  function showToast(msg, duration = 3000) {
+  function showToast(msg) {
     const t = document.getElementById('toast');
     t.textContent = msg;
     t.style.display = 'block';
-    setTimeout(() => { t.style.display = 'none'; }, duration);
+    setTimeout(() => t.style.display = 'none', 3500);
   }
 
   function doSearch(e) {
     e.preventDefault();
-    const btn = document.querySelector('.search-actions .btn-primary');
-    btn.textContent = '⏳ Interrogation des marchés…';
+    const btn = e.currentTarget;
+    btn.textContent = '⏳ Scan en cours…';
     btn.disabled = true;
-
     setTimeout(() => {
-      const brand = document.getElementById('brand').value;
-      let results = CARS;
-      if (brand) {
-        results = CARS.filter(c => c.name.toLowerCase().includes(brand.toLowerCase()));
-        if (results.length === 0) results = CARS.slice(0, 3);
-      }
       const count = 23 + Math.floor(Math.random() * 40);
       document.getElementById('resultCount').textContent = count;
-      document.getElementById('carsGrid').innerHTML = results.map(buildCard).join('');
-
+      document.getElementById('carsGrid').innerHTML = CARS.map(buildCard).join('');
       const area = document.getElementById('resultsArea');
       area.style.display = 'block';
       area.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-
-      btn.textContent = '🔍 Rechercher sur tous les marchés';
+      btn.textContent = '🔍 Lancer la recherche';
       btn.disabled = false;
-      showToast(`✅ ${count} offres trouvées sur 6 plateformes`);
+      showToast(`// ${count} offres trouvées · 6 plateformes`);
     }, 1800);
   }
 
@@ -1519,24 +1230,16 @@
 
   function submitContact(e) {
     e.preventDefault();
-    showToast('✅ Demande envoyée ! Nous vous répondons sous 24h.', 4000);
+    showToast('// Demande envoyée · réponse sous 24h');
     e.target.reset();
   }
 
-  // Source tabs interaction
   document.querySelectorAll('.source-tab').forEach(tab => {
     tab.addEventListener('click', function() {
       document.querySelectorAll('.source-tab').forEach(t => t.classList.remove('active'));
       this.classList.add('active');
     });
   });
-
-  // Smooth nav shadow on scroll
-  window.addEventListener('scroll', () => {
-    document.querySelector('nav').style.boxShadow =
-      window.scrollY > 50 ? '0 4px 32px rgba(0,0,0,0.4)' : 'none';
-  });
 </script>
-
 </body>
 </html>
