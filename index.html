@@ -509,12 +509,12 @@
           <div class="c-form-hd-s">Réponse sous 24h · Sans engagement</div>
         </div>
         <div class="c-form">
-          <form onsubmit="submitContact(event)">
-            <div class="frow"><div class="fg"><label>Prénom</label><input type="text" placeholder="Jean" /></div><div class="fg"><label>Nom</label><input type="text" placeholder="Dupont" /></div></div>
-            <div class="frow"><div class="fg"><label>Email</label><input type="email" placeholder="jean@email.com" /></div><div class="fg"><label>Téléphone</label><input type="tel" placeholder="+32 4XX XXX XXX" /></div></div>
-            <div class="fg"><label>Véhicule recherché</label><input type="text" placeholder="Ex : BMW Série 5 Diesel Automatique" /></div>
-            <div class="frow"><div class="fg"><label>Budget max (€)</label><input type="number" placeholder="35 000" /></div><div class="fg"><label>Délai</label><select><option>Flexible</option><option>Dans le mois</option><option>Sous 2 semaines</option><option>Urgent</option></select></div></div>
-            <div class="fg"><label>Précisions</label><textarea placeholder="Couleur, options, historique souhaité..."></textarea></div>
+          <form id="contactForm" action="https://formspree.io/f/YOUR_FORMSPREE_ID" method="POST" onsubmit="submitContact(event)">
+            <div class="frow"><div class="fg"><label>Prénom</label><input type="text" name="prenom" placeholder="Jean" /></div><div class="fg"><label>Nom</label><input type="text" name="nom" placeholder="Dupont" /></div></div>
+            <div class="frow"><div class="fg"><label>Email</label><input type="email" name="email" placeholder="jean@email.com" /></div><div class="fg"><label>Téléphone</label><input type="tel" name="telephone" placeholder="+32 4XX XXX XXX" /></div></div>
+            <div class="fg"><label>Véhicule recherché</label><input type="text" name="vehicule" placeholder="Ex : BMW Série 5 Diesel Automatique" /></div>
+            <div class="frow"><div class="fg"><label>Budget max (€)</label><input type="number" name="budget" placeholder="35 000" /></div><div class="fg"><label>Délai</label><select name="delai"><option>Flexible</option><option>Dans le mois</option><option>Sous 2 semaines</option><option>Urgent</option></select></div></div>
+            <div class="fg"><label>Précisions</label><textarea name="precisions" placeholder="Couleur, options, historique souhaité..."></textarea></div>
             <div class="submit-row">
               <button type="submit" class="btn-primary">Envoyer ma demande →</button>
               <span class="disclaimer">Aucun engagement · Réponse sous 24h</span>
@@ -643,8 +643,27 @@
 
   function submitContact(e) {
     e.preventDefault();
-    showToast('✓ Demande envoyée — réponse sous 24h');
-    e.target.reset();
+    const form = e.target;
+    const btn = form.querySelector('button[type="submit"]');
+    const btnLabel = btn.textContent;
+    btn.textContent = 'Envoi en cours…'; btn.disabled = true;
+
+    fetch(form.action, {
+      method: 'POST',
+      body: new FormData(form),
+      headers: { 'Accept': 'application/json' }
+    }).then(res => {
+      if (res.ok) {
+        showToast('✓ Demande envoyée — réponse sous 24h');
+        form.reset();
+      } else {
+        showToast('✗ Échec de l\'envoi — réessayez ou contactez-nous par email');
+      }
+    }).catch(() => {
+      showToast('✗ Échec de l\'envoi — réessayez ou contactez-nous par email');
+    }).finally(() => {
+      btn.textContent = btnLabel; btn.disabled = false;
+    });
   }
 
   document.querySelectorAll('.tab').forEach(t => {
